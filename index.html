@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>داشبورد پایش HTTP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container app-header__inner">
+      <h1 class="app-title">داشبورد پایش HTTP</h1>
+
+      <details class="settings" id="settings">
+        <summary class="btn">تنظیمات سرور</summary>
+        <form id="settings-form" class="card settings-form" novalidate>
+          <label for="api-base-url">آدرس پایهٔ API</label>
+          <input id="api-base-url" name="baseUrl" type="url" dir="ltr"
+                 placeholder="http://localhost:4010" required>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">ذخیره</button>
+            <button type="button" class="btn" id="settings-reset">بازگشت به پیش‌فرض</button>
+          </div>
+          <p class="message" id="settings-message" role="status" hidden></p>
+        </form>
+      </details>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <!-- Authentication view: register & login forms -->
+    <section id="auth-view" class="view" aria-label="ورود و ثبت‌نام"></section>
+
+    <!-- Dashboard view: available after a successful login -->
+    <section id="dashboard-view" class="view" aria-label="داشبورد" hidden></section>
+  </main>
+</body>
+</html>
