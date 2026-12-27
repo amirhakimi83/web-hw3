@@ -19,6 +19,8 @@ export function initUrlsView() {
 
   /** Last list received from the server. */
   let urls = [];
+  /** When the list was last fetched with GET /urls. */
+  let lastLoadedAt = null;
 
   /* ------------------------------ Rendering ------------------------------ */
 
@@ -85,6 +87,9 @@ export function initUrlsView() {
   /** Shows how many URLs are in each status, plus the quota usage. */
   function renderSummary() {
     meta.textContent = `${urls.length} از ${LIMITS.MAX_URLS_PER_USER} آدرس مجاز`;
+    if (lastLoadedAt) {
+      meta.textContent += ` · به‌روزرسانی: ${formatTime(lastLoadedAt)}`;
+    }
 
     const items = Object.entries(STATUS_LABELS)
       .map(([status, label]) => ({
@@ -112,9 +117,9 @@ export function initUrlsView() {
     showMessage(message, 'در حال دریافت فهرست آدرس‌ها…', 'loading');
     try {
       urls = await listUrls();
+      lastLoadedAt = new Date();
       hideMessage(message);
       render();
-      meta.textContent += ` · به‌روزرسانی: ${formatTime(new Date())}`;
     } catch (error) {
       // Keep the previous list visible and explain what went wrong.
       showMessage(message, `دریافت فهرست ناموفق بود: ${errorMessage(error)}`, 'error');
@@ -123,9 +128,35 @@ export function initUrlsView() {
     }
   }
 
+  /**
+   * Inserts or replaces a URL returned by the server (POST/PATCH response)
+   * and highlights its card. The list stays sorted by id, like GET /urls.
+   */
+  function upsert(item) {
+    const exists = urls.some((url) => url.id === item.id);
+    urls = exists
+      ? urls.map((url) => (url.id === item.id ? item : url))
+      : [...urls, item].sort((a, b) => a.id - b.id);
+
+    hideMessage(message);
+    render();
+    highlightCard(item.id);
+  }
+
+  function highlightCard(id) {
+    const card = list.querySelector(`[data-id="${id}"]`);
+    if (!card) {
+      return;
+    }
+    card.classList.add('is-highlighted');
+    card.addEventListener('animationend', () => card.classList.remove('is-highlighted'), { once: true });
+    card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
   /** Removes all data, e.g. after logout. */
   function clear() {
     urls = [];
+    lastLoadedAt = null;
     list.replaceChildren();
     summary.replaceChildren();
     summary.hidden = true;
@@ -135,5 +166,10 @@ export function initUrlsView() {
 
   refreshButton.addEventListener('click', load);
 
-  return { load, clear };
+  return {
+    load,
+    clear,
+    upsert,
+    count: () => urls.length,
+  };
 }

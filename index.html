@@ -71,7 +71,7 @@
             <input id="register-username" name="username" dir="ltr"
                    autocomplete="username" required minlength="3" maxlength="32"
                    aria-describedby="register-username-hint">
-            <p class="hint" id="register-username-hint">۳ تا ۳۲ کاراکتر؛ فقط حروف انگلیسی، عدد و _</p>
+            <p class="hint" id="register-username-hint">3 تا 32 کاراکتر؛ فقط حروف انگلیسی، عدد و _</p>
             <p class="field-error" id="register-username-error"></p>
           </div>
           <div class="field">
@@ -79,7 +79,7 @@
             <input id="register-password" name="password" type="password" dir="ltr"
                    autocomplete="new-password" required minlength="8" maxlength="64"
                    aria-describedby="register-password-hint">
-            <p class="hint" id="register-password-hint">۸ تا ۶۴ کاراکتر</p>
+            <p class="hint" id="register-password-hint">8 تا 64 کاراکتر</p>
             <p class="field-error" id="register-password-error"></p>
           </div>
           <button type="submit" class="btn btn-primary btn-block">ثبت‌نام</button>
@@ -90,6 +90,43 @@
 
     <!-- Dashboard view: available after a successful login -->
     <section id="dashboard-view" class="view dashboard" aria-label="داشبورد" hidden>
+      <!-- Register a new URL (POST /urls) -->
+      <section class="card" aria-labelledby="create-url-title">
+        <h2 id="create-url-title" class="panel__title">ثبت آدرس جدید</h2>
+        <form id="create-url-form" class="create-url-form" novalidate>
+          <div class="field create-url-form__url">
+            <label for="create-url">آدرس اینترنتی</label>
+            <input id="create-url" name="url" type="url" dir="ltr"
+                   placeholder="https://example.com" maxlength="2048" required
+                   aria-describedby="create-url-hint">
+            <p class="hint" id="create-url-hint">
+              باید با <span dir="ltr">http://</span> یا <span dir="ltr">https://</span> شروع شود
+            </p>
+            <p class="field-error" id="create-url-error"></p>
+          </div>
+          <div class="field">
+            <label for="create-interval">بازهٔ پایش (ثانیه)</label>
+            <input id="create-interval" name="interval_seconds" type="number" dir="ltr"
+                   min="30" max="300" step="1" value="60" required
+                   aria-describedby="create-interval-hint">
+            <p class="hint" id="create-interval-hint">عدد صحیح بین 30 تا 300</p>
+            <p class="field-error" id="create-interval-error"></p>
+          </div>
+          <div class="field">
+            <label for="create-threshold">آستانهٔ خطا</label>
+            <input id="create-threshold" name="failure_threshold" type="number" dir="ltr"
+                   min="0" max="100" step="1" value="3" required
+                   aria-describedby="create-threshold-hint">
+            <p class="hint" id="create-threshold-hint">عدد صحیح بین 0 تا 100</p>
+            <p class="field-error" id="create-threshold-error"></p>
+          </div>
+          <div class="create-url-form__submit">
+            <button type="submit" class="btn btn-primary">ثبت آدرس</button>
+          </div>
+        </form>
+        <p class="message" id="create-url-message" role="status" hidden></p>
+      </section>
+
       <!-- Monitored URLs (GET /urls) -->
       <section class="panel" aria-labelledby="urls-title">
         <div class="panel__header">

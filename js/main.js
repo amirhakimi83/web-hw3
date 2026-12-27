@@ -11,6 +11,8 @@ import { setUnauthorizedHandler } from './api.js';
 import { getSession, clearSession } from './session.js';
 import { initAuthView } from './auth.js';
 import { initUrlsView } from './urls.js';
+import { initCreateUrlForm } from './url-form.js';
+import { ltr } from './format.js';
 import { showMessage } from './ui.js';
 
 const views = {
@@ -23,6 +25,10 @@ const logoutButton = document.getElementById('logout-button');
 
 const authView = initAuthView({ onLogin: showDashboard });
 const urlsView = initUrlsView();
+const createUrlForm = initCreateUrlForm({
+  getUrlCount: urlsView.count,
+  onCreated: urlsView.upsert,
+});
 
 /* ==========================================================================
    View switching
@@ -32,6 +38,7 @@ function showAuth(message, type) {
   views.dashboard.hidden = true;
   userBar.hidden = true;
   urlsView.clear();
+  createUrlForm.reset();
   views.auth.hidden = false;
   authView.showLogin(message, type);
 }
@@ -71,7 +78,7 @@ function initSettings() {
     const value = input.value.trim();
 
     if (!isValidBaseUrl(value)) {
-      showMessage(message, 'آدرس باید با http:// یا https:// شروع شود.', 'error');
+      showMessage(message, `آدرس باید با ${ltr('http://')} یا ${ltr('https://')} شروع شود.`, 'error');
       return;
     }
 

@@ -2,6 +2,7 @@
  * Client-side validation mirroring the constraints in http-monitor.yaml.
  * Each validator returns an error message, or null when the value is valid.
  */
+import { ltr } from './format.js';
 
 export const LIMITS = Object.freeze({
   USERNAME_MIN: 3,
@@ -79,7 +80,7 @@ export function validateUrl(url) {
     return 'آدرس اینترنتی را وارد کنید.';
   }
   if (!URL_PATTERN.test(url)) {
-    return 'آدرس باید با http:// یا https:// شروع شود.';
+    return `آدرس باید با ${ltr('http://')} یا ${ltr('https://')} شروع شود.`;
   }
   if (lengthOf(url) > LIMITS.URL_MAX) {
     return `طول آدرس نباید بیشتر از ${LIMITS.URL_MAX} کاراکتر باشد.`;

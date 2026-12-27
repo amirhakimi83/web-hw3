@@ -2,13 +2,14 @@
  * Converts API and network errors into user-friendly Persian messages.
  */
 import { ApiError, NetworkError } from './api.js';
+import { LIMITS } from './validation.js';
 
 /** Messages for the `code` values defined in http-monitor.yaml. */
 const MESSAGES_BY_CODE = {
   invalid_request: 'اطلاعات ارسال‌شده از نظر سرور معتبر نیست.',
   unauthorized: 'نشست شما معتبر نیست. لطفاً دوباره وارد شوید.',
   conflict: 'این نام کاربری قبلاً ثبت شده است.',
-  url_limit_reached: 'به سقف مجاز ۲۰ آدرس رسیده‌اید و امکان ثبت آدرس جدید نیست.',
+  url_limit_reached: `به سقف مجاز ${LIMITS.MAX_URLS_PER_USER} آدرس رسیده‌اید و امکان ثبت آدرس جدید نیست.`,
   not_found: 'آدرس مورد نظر پیدا نشد.',
   unsupported_media_type: 'قالب درخواست توسط سرور پذیرفته نشد.',
   internal_error: 'خطای داخلی سرور رخ داد. کمی بعد دوباره تلاش کنید.',

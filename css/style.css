@@ -359,6 +359,27 @@ input[aria-invalid="true"] {
 }
 
 /* ==========================================================================
+   Create URL form
+   ========================================================================== */
+.create-url-form {
+  display: grid;
+  gap: 0 12px;
+  margin-top: 12px;
+}
+
+@media (min-width: 760px) {
+  .create-url-form {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  /* Align the button with the inputs (below the labels) */
+  .create-url-form__submit {
+    padding-top: 31px;
+  }
+}
+
+/* ==========================================================================
    Status badges: color + text label so states are distinguishable
    ========================================================================== */
 .status-badge {
@@ -433,6 +454,20 @@ input[aria-invalid="true"] {
 
 .url-card[data-status="pending"] {
   border-inline-start-color: var(--color-pending);
+}
+
+/* Briefly highlights a card that was just created or updated */
+.url-card.is-highlighted {
+  animation: highlight 2s ease-out;
+}
+
+@keyframes highlight {
+  from {
+    box-shadow: 0 0 0 4px var(--color-primary);
+  }
+  to {
+    box-shadow: var(--shadow);
+  }
 }
 
 .url-card__header {

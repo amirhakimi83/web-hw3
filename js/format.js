@@ -23,6 +23,14 @@ const timeFormatter = new Intl.DateTimeFormat(LOCALE, {
   hourCycle: 'h23',
 });
 
+/**
+ * Wraps left-to-right text (URLs, "http://", ...) in Unicode isolate marks
+ * so it renders correctly inside right-to-left Persian sentences.
+ */
+export function ltr(text) {
+  return `⁦${text}⁩`;
+}
+
 /** Persian labels for the monitoring `status` enum. */
 export const STATUS_LABELS = Object.freeze({
   pending: 'در انتظار بررسی',
