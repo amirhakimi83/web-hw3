@@ -224,8 +224,11 @@ input[aria-invalid="true"] {
 }
 
 /* Spinner shown while a request is in progress */
-.btn.is-loading::before {
+.btn.is-loading::before,
+.message--loading::before {
   content: "";
+  display: inline-block;
+  flex-shrink: 0;
   width: 14px;
   height: 14px;
   border: 2px solid currentColor;
@@ -293,8 +296,176 @@ input[aria-invalid="true"] {
   border-color: currentColor;
 }
 
-.message--info {
+.message--info,
+.message--loading {
   color: var(--color-primary);
   background: var(--color-info-bg);
   border-color: currentColor;
+}
+
+.message--loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+.text-muted {
+  color: var(--color-muted);
+}
+
+.text-up {
+  color: var(--color-up);
+}
+
+.text-down {
+  color: var(--color-down);
+}
+
+/* ==========================================================================
+   Dashboard panels
+   ========================================================================== */
+.dashboard {
+  display: grid;
+  gap: 24px;
+}
+
+.panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.panel__subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Status badges: color + text label so states are distinguishable
+   ========================================================================== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.status-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.status-badge[data-status="up"] {
+  color: var(--color-up);
+  background: var(--color-up-bg);
+}
+
+.status-badge[data-status="down"] {
+  color: var(--color-down);
+  background: var(--color-down-bg);
+}
+
+.status-badge[data-status="pending"] {
+  color: var(--color-pending);
+  background: var(--color-pending-bg);
+}
+
+.status-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+/* ==========================================================================
+   URL list
+   ========================================================================== */
+.url-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.url-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-inline-start: 5px solid var(--color-border);
+}
+
+.url-card[data-status="up"] {
+  border-inline-start-color: var(--color-up);
+}
+
+.url-card[data-status="down"] {
+  border-inline-start-color: var(--color-down);
+}
+
+.url-card[data-status="pending"] {
+  border-inline-start-color: var(--color-pending);
+}
+
+.url-card__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.url-card__url {
+  max-width: 100%;
+  font-weight: 600;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.url-card__details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.url-card__details dt {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.url-card__details dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.url-card__wide {
+  grid-column: 1 / -1;
 }

@@ -10,7 +10,7 @@
  * Shows a feedback message inside `element`.
  * @param {HTMLElement} element
  * @param {string} text
- * @param {'success' | 'error' | 'info'} type
+ * @param {'success' | 'error' | 'info' | 'loading'} type
  */
 export function showMessage(element, text, type = 'info') {
   element.textContent = text;

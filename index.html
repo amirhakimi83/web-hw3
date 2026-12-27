@@ -89,11 +89,56 @@
     </section>
 
     <!-- Dashboard view: available after a successful login -->
-    <section id="dashboard-view" class="view" aria-label="داشبورد" hidden>
-      <div class="card">
-        <p>با موفقیت وارد شدید. بخش‌های داشبورد در مراحل بعد اضافه می‌شوند.</p>
-      </div>
+    <section id="dashboard-view" class="view dashboard" aria-label="داشبورد" hidden>
+      <!-- Monitored URLs (GET /urls) -->
+      <section class="panel" aria-labelledby="urls-title">
+        <div class="panel__header">
+          <div>
+            <h2 id="urls-title" class="panel__title">آدرس‌های من</h2>
+            <p class="panel__subtitle" id="urls-meta"></p>
+          </div>
+          <div class="panel__actions">
+            <button type="button" class="btn" id="urls-refresh">بارگذاری مجدد</button>
+          </div>
+        </div>
+
+        <ul class="status-summary" id="urls-summary" aria-label="خلاصهٔ وضعیت‌ها" hidden></ul>
+        <p class="message" id="urls-message" role="status" hidden></p>
+        <ul class="url-list" id="url-list"></ul>
+      </section>
     </section>
   </main>
+
+  <!-- One card per monitored URL; filled in by js/urls.js -->
+  <template id="url-card-template">
+    <li class="card url-card">
+      <div class="url-card__header">
+        <span class="status-badge" data-field="status"></span>
+        <a class="url-card__url" data-field="url" dir="ltr" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <dl class="url-card__details">
+        <div>
+          <dt>بازهٔ پایش</dt>
+          <dd data-field="interval"></dd>
+        </div>
+        <div>
+          <dt>آستانهٔ خطا</dt>
+          <dd data-field="threshold"></dd>
+        </div>
+        <div>
+          <dt>خطاهای متوالی</dt>
+          <dd data-field="failures"></dd>
+        </div>
+        <div>
+          <dt>کد وضعیت آخرین بررسی</dt>
+          <dd data-field="last-status-code"></dd>
+        </div>
+        <div class="url-card__wide">
+          <dt>زمان آخرین بررسی</dt>
+          <dd data-field="last-checked"></dd>
+        </div>
+      </dl>
+    </li>
+  </template>
 </body>
 </html>

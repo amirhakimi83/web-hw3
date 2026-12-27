@@ -10,6 +10,7 @@ import {
 import { setUnauthorizedHandler } from './api.js';
 import { getSession, clearSession } from './session.js';
 import { initAuthView } from './auth.js';
+import { initUrlsView } from './urls.js';
 import { showMessage } from './ui.js';
 
 const views = {
@@ -21,6 +22,7 @@ const currentUsername = document.getElementById('current-username');
 const logoutButton = document.getElementById('logout-button');
 
 const authView = initAuthView({ onLogin: showDashboard });
+const urlsView = initUrlsView();
 
 /* ==========================================================================
    View switching
@@ -29,6 +31,7 @@ const authView = initAuthView({ onLogin: showDashboard });
 function showAuth(message, type) {
   views.dashboard.hidden = true;
   userBar.hidden = true;
+  urlsView.clear();
   views.auth.hidden = false;
   authView.showLogin(message, type);
 }
@@ -43,6 +46,7 @@ function showDashboard() {
   views.auth.hidden = true;
   userBar.hidden = false;
   views.dashboard.hidden = false;
+  urlsView.load();
 }
 
 function logout(message, type) {
