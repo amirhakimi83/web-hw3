@@ -144,9 +144,10 @@
         <ul class="url-list" id="url-list"></ul>
       </section>
 
-      <!-- Details of one URL: daily statistics -->
+      <!-- Details of one URL: daily statistics and alerts -->
       <section class="card" id="details-panel" aria-labelledby="details-title">
         <h2 id="details-title" class="panel__title">جزئیات پایش</h2>
+        <p class="panel__subtitle">آمار روزانه و هشدارهای یکی از آدرس‌های شما</p>
         <form id="details-form" novalidate>
           <fieldset class="details-form" id="details-fieldset">
             <legend class="visually-hidden">انتخاب آدرس و تاریخ</legend>
@@ -210,6 +211,14 @@
             </div>
           </div>
         </section>
+
+        <!-- GET /urls/{id}/alerts -->
+        <section class="details-section" id="alerts" aria-labelledby="alerts-title" hidden>
+          <h3 id="alerts-title" class="section-title">هشدارها</h3>
+          <p class="panel__subtitle" id="alerts-subtitle"></p>
+          <p class="message" id="alerts-message" role="status" hidden></p>
+          <ol class="alert-list" id="alert-list"></ol>
+        </section>
       </section>
     </section>
   </main>
@@ -247,6 +256,26 @@
         <button type="button" class="btn btn-small" data-action="details">جزئیات پایش</button>
         <button type="button" class="btn btn-small" data-action="edit">ویرایش تنظیمات</button>
       </div>
+    </li>
+  </template>
+
+  <!-- One item per alert; filled in by js/alerts.js -->
+  <template id="alert-item-template">
+    <li class="alert-item">
+      <div class="alert-item__header">
+        <span class="alert-item__icon" aria-hidden="true">!</span>
+        <time class="alert-item__time" data-field="created-at"></time>
+      </div>
+      <dl class="alert-item__details">
+        <div>
+          <dt>تعداد خطاهای ثبت‌شده</dt>
+          <dd data-field="failure-count"></dd>
+        </div>
+        <div>
+          <dt>آستانهٔ خطا در زمان هشدار</dt>
+          <dd data-field="failure-threshold"></dd>
+        </div>
+      </dl>
     </li>
   </template>
 

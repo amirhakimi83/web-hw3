@@ -522,6 +522,80 @@ input[aria-invalid="true"] {
 }
 
 /* ==========================================================================
+   Alerts
+   ========================================================================== */
+.alert-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alert-list:empty {
+  display: none;
+}
+
+.alert-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 10px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-inline-start: 4px solid var(--color-down);
+  border-radius: 8px;
+}
+
+.alert-item__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert-item__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-down);
+  border-radius: 50%;
+}
+
+.alert-item__time {
+  font-weight: 600;
+}
+
+.alert-item__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+}
+
+.alert-item__details div {
+  display: flex;
+  gap: 6px;
+}
+
+.alert-item__details dt {
+  color: var(--color-muted);
+}
+
+.alert-item__details dt::after {
+  content: ":";
+}
+
+.alert-item__details dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ==========================================================================
    Status badges: color + text label so states are distinguishable
    ========================================================================== */
 .status-badge {

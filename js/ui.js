@@ -20,6 +20,7 @@ export function showMessage(element, text, type = 'info') {
 
 export function hideMessage(element) {
   element.textContent = '';
+  element.className = 'message';
   element.hidden = true;
 }
 

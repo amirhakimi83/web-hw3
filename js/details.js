@@ -1,8 +1,9 @@
 /**
  * "Monitoring details" panel: the user picks one of their URLs and a date,
- * then the daily statistics of that URL are shown.
+ * then the daily statistics and the alerts of that URL are shown.
  */
 import { initStatsView } from './stats.js';
+import { initAlertsView } from './alerts.js';
 import { validateDate } from './validation.js';
 import { ltr, todayUtc } from './format.js';
 import {
@@ -23,6 +24,7 @@ export function initDetailsPanel() {
   const { url_id: select, date: dateInput } = form.elements;
 
   const statsView = initStatsView();
+  const alertsView = initAlertsView();
 
   /** The user's URLs, kept in sync with the URL list. */
   let urls = [];
@@ -49,6 +51,7 @@ export function initDetailsPanel() {
     } else {
       // The shown details belong to a URL that is no longer selected.
       statsView.clear();
+      alertsView.clear();
     }
 
     const isEmpty = urls.length === 0;
@@ -63,7 +66,11 @@ export function initDetailsPanel() {
   async function loadDetails(url, date) {
     const submitId = ++latestSubmit;
     setBusy(submitButton, true, 'در حال دریافت…');
-    await statsView.load(url, date);
+    // Both views handle their own errors, so these promises never reject.
+    await Promise.all([
+      statsView.load(url, date),
+      alertsView.load(url),
+    ]);
     // Only the most recent request controls the button state.
     if (submitId === latestSubmit) {
       setBusy(submitButton, false);
@@ -96,6 +103,7 @@ export function initDetailsPanel() {
   function clear() {
     setUrls([]);
     statsView.clear();
+    alertsView.clear();
     clearFieldErrors(form);
     resetDate();
   }
