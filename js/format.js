@@ -23,6 +23,17 @@ const timeFormatter = new Intl.DateTimeFormat(LOCALE, {
   hourCycle: 'h23',
 });
 
+// Statistics dates are UTC days, so they are formatted in UTC
+// (otherwise the day could shift in time zones behind UTC).
+const utcDateFormatter = new Intl.DateTimeFormat(LOCALE, {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+
+const percentFormatter = new Intl.NumberFormat('en-US', {
+  maximumFractionDigits: 1,
+});
+
 /**
  * Wraps left-to-right text (URLs, "http://", ...) in Unicode isolate marks
  * so it renders correctly inside right-to-left Persian sentences.
@@ -47,4 +58,20 @@ export function formatDateTime(isoString) {
 /** Formats the time part of a Date object. */
 export function formatTime(date) {
   return timeFormatter.format(date);
+}
+
+/** Formats a calendar date (e.g. "2026-12-05") as a Persian date. */
+export function formatDate(isoDate) {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? isoDate : utcDateFormatter.format(date);
+}
+
+/** Formats `part / total` as a percentage, e.g. "96%". */
+export function formatPercent(part, total) {
+  return `${percentFormatter.format(total > 0 ? (part / total) * 100 : 0)}%`;
+}
+
+/** Today's date in UTC as YYYY-MM-DD. */
+export function todayUtc() {
+  return new Date().toISOString().slice(0, 10);
 }

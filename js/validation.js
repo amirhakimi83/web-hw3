@@ -20,6 +20,7 @@ export const LIMITS = Object.freeze({
 const USERNAME_PATTERN = /^[a-zA-Z0-9_]+$/;
 const URL_PATTERN = /^https?:\/\//;
 const INTEGER_PATTERN = /^-?\d+$/;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 /** String length in Unicode code points, as JSON Schema counts it. */
 function lengthOf(value) {
@@ -111,6 +112,26 @@ function validateIntegerRange(value, min, max, label) {
     return `${label} باید بین ${min} تا ${max} باشد.`;
   }
   return null;
+}
+
+/* ==========================================================================
+   Statistics date (format: date → YYYY-MM-DD)
+   ========================================================================== */
+
+export function validateDate(value) {
+  if (!value) {
+    return 'تاریخ را انتخاب کنید.';
+  }
+  if (!DATE_PATTERN.test(value) || !isCalendarDate(value)) {
+    return `تاریخ معتبر نیست (قالب صحیح: ${ltr('YYYY-MM-DD')}).`;
+  }
+  return null;
+}
+
+/** Rejects impossible dates such as 2026-02-30. */
+function isCalendarDate(value) {
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
 
 function isParsableUrl(value) {

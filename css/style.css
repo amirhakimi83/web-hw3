@@ -47,6 +47,16 @@ body {
   display: none !important;
 }
 
+/* Hidden visually but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .container {
   width: 100%;
   max-width: 1100px;
@@ -387,6 +397,128 @@ input[aria-invalid="true"] {
   .create-url-form__submit {
     padding-top: 31px;
   }
+}
+
+/* ==========================================================================
+   Details panel (URL + date selection)
+   ========================================================================== */
+.details-form {
+  display: grid;
+  gap: 0 12px;
+  min-width: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  border: none;
+}
+
+@media (min-width: 760px) {
+  .details-form {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .details-form__submit {
+    padding-top: 31px;
+  }
+}
+
+.details-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.details-section > .message {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Daily statistics: number tiles + CSS bar chart
+   ========================================================================== */
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  background: var(--color-bg);
+  border-radius: 8px;
+}
+
+.stat-tile__label {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.stat-tile__value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.stat-tile--up .stat-tile__value {
+  color: var(--color-up);
+}
+
+.stat-tile--down .stat-tile__value {
+  color: var(--color-down);
+}
+
+.bar-chart {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.bar-chart__row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-chart__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bar-chart__track {
+  height: 24px;
+  overflow: hidden;
+  background: var(--color-bg);
+  border-radius: 6px;
+}
+
+.bar-chart__bar {
+  width: 0;
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.6s ease;
+}
+
+.bar-chart__bar--up {
+  background: var(--color-up);
+}
+
+.bar-chart__bar--down {
+  background: var(--color-down);
+}
+
+.bar-chart__value {
+  min-width: 90px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  direction: ltr;
+  text-align: end;
 }
 
 /* ==========================================================================

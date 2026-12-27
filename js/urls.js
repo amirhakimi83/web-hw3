@@ -11,10 +11,15 @@ import { showMessage, hideMessage, setBusy } from './ui.js';
 const SAFE_LINK_PATTERN = /^https?:\/\//i;
 
 /**
- * @param {{ onEdit: (url: object) => void }} callbacks
- *   onEdit runs when the user clicks "edit" on a card.
+ * @param {{
+ *   onEdit: (url: object) => void,
+ *   onShowDetails: (url: object) => void,
+ *   onChange: (urls: object[]) => void,
+ * }} callbacks
+ *   onEdit / onShowDetails run when the matching card button is clicked;
+ *   onChange runs whenever the list of URLs changes.
  */
-export function initUrlsView({ onEdit }) {
+export function initUrlsView({ onEdit, onShowDetails, onChange }) {
   const list = document.getElementById('url-list');
   const template = document.getElementById('url-card-template');
   const refreshButton = document.getElementById('urls-refresh');
@@ -36,6 +41,7 @@ export function initUrlsView({ onEdit }) {
     if (urls.length === 0) {
       showMessage(message, 'هنوز آدرسی ثبت نکرده‌اید.', 'info');
     }
+    onChange(urls);
   }
 
   function renderCard(item) {
@@ -66,6 +72,8 @@ export function initUrlsView({ onEdit }) {
 
     card.querySelector('[data-action="edit"]')
       .setAttribute('aria-label', `ویرایش تنظیمات ${item.url}`);
+    card.querySelector('[data-action="details"]')
+      .setAttribute('aria-label', `جزئیات پایش ${item.url}`);
     return card;
   }
 
@@ -187,8 +195,13 @@ export function initUrlsView({ onEdit }) {
     }
     const id = Number(button.closest('.url-card').dataset.id);
     const item = urls.find((url) => url.id === id);
-    if (item && button.dataset.action === 'edit') {
+    if (!item) {
+      return;
+    }
+    if (button.dataset.action === 'edit') {
       onEdit(item);
+    } else if (button.dataset.action === 'details') {
+      onShowDetails(item);
     }
   });
 

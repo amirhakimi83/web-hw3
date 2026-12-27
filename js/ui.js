@@ -84,10 +84,11 @@ export function clearErrorsOnInput(form) {
  * @param {string} [busyLabel]
  */
 export function setBusy(button, busy, busyLabel = 'در حال ارسال…') {
-  if (busy) {
+  const isBusy = button.classList.contains('is-loading');
+  if (busy && !isBusy) {
     button.dataset.label = button.textContent;
     button.textContent = busyLabel;
-  } else if (button.dataset.label) {
+  } else if (!busy && isBusy) {
     button.textContent = button.dataset.label;
   }
   button.disabled = busy;

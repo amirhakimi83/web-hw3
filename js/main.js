@@ -13,6 +13,7 @@ import { initAuthView } from './auth.js';
 import { initUrlsView } from './urls.js';
 import { initCreateUrlForm } from './url-form.js';
 import { initEditUrlDialog } from './url-edit.js';
+import { initDetailsPanel } from './details.js';
 import { ltr } from './format.js';
 import { showMessage } from './ui.js';
 
@@ -25,8 +26,11 @@ const currentUsername = document.getElementById('current-username');
 const logoutButton = document.getElementById('logout-button');
 
 const authView = initAuthView({ onLogin: showDashboard });
+const detailsPanel = initDetailsPanel();
 const urlsView = initUrlsView({
   onEdit: (url) => editUrlDialog.open(url),
+  onShowDetails: (url) => detailsPanel.show(url),
+  onChange: (urls) => detailsPanel.setUrls(urls),
 });
 const createUrlForm = initCreateUrlForm({
   getUrlCount: urlsView.count,
@@ -53,6 +57,7 @@ function showAuth(message, type) {
   userBar.hidden = true;
   urlsView.clear();
   createUrlForm.reset();
+  detailsPanel.clear();
   views.auth.hidden = false;
   authView.showLogin(message, type);
 }
