@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>داشبورد پایش HTTP</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%2315803d'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
@@ -12,28 +13,87 @@
     <div class="container app-header__inner">
       <h1 class="app-title">داشبورد پایش HTTP</h1>
 
-      <details class="settings" id="settings">
-        <summary class="btn">تنظیمات سرور</summary>
-        <form id="settings-form" class="card settings-form" novalidate>
-          <label for="api-base-url">آدرس پایهٔ API</label>
-          <input id="api-base-url" name="baseUrl" type="url" dir="ltr"
-                 placeholder="http://localhost:4010" required>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">ذخیره</button>
-            <button type="button" class="btn" id="settings-reset">بازگشت به پیش‌فرض</button>
-          </div>
-          <p class="message" id="settings-message" role="status" hidden></p>
-        </form>
-      </details>
+      <div class="app-header__actions">
+        <!-- Shown only while logged in -->
+        <div class="user-bar" id="user-bar" hidden>
+          <span>کاربر: <strong id="current-username" dir="ltr"></strong></span>
+          <button type="button" class="btn" id="logout-button">خروج</button>
+        </div>
+
+        <details class="settings" id="settings">
+          <summary class="btn">تنظیمات سرور</summary>
+          <form id="settings-form" class="card settings-form" novalidate>
+            <label for="api-base-url">آدرس پایهٔ API</label>
+            <input id="api-base-url" name="baseUrl" type="url" dir="ltr"
+                   placeholder="http://localhost:4010" required>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">ذخیره</button>
+              <button type="button" class="btn" id="settings-reset">بازگشت به پیش‌فرض</button>
+            </div>
+            <p class="message" id="settings-message" role="status" hidden></p>
+          </form>
+        </details>
+      </div>
     </div>
   </header>
 
   <main class="container app-main">
     <!-- Authentication view: register & login forms -->
-    <section id="auth-view" class="view" aria-label="ورود و ثبت‌نام"></section>
+    <section id="auth-view" class="view" aria-label="ورود و ثبت‌نام" hidden>
+      <div class="card auth-card">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab" role="tab" id="tab-login"
+                  aria-controls="login-form" aria-selected="true">ورود</button>
+          <button type="button" class="tab" role="tab" id="tab-register"
+                  aria-controls="register-form" aria-selected="false">ثبت‌نام</button>
+        </div>
+
+        <form id="login-form" class="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <div class="field">
+            <label for="login-username">نام کاربری</label>
+            <input id="login-username" name="username" dir="ltr"
+                   autocomplete="username" required>
+            <p class="field-error" id="login-username-error"></p>
+          </div>
+          <div class="field">
+            <label for="login-password">گذرواژه</label>
+            <input id="login-password" name="password" type="password" dir="ltr"
+                   autocomplete="current-password" required>
+            <p class="field-error" id="login-password-error"></p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">ورود</button>
+          <p class="message" id="login-message" role="status" hidden></p>
+        </form>
+
+        <form id="register-form" class="auth-form" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+          <div class="field">
+            <label for="register-username">نام کاربری</label>
+            <input id="register-username" name="username" dir="ltr"
+                   autocomplete="username" required minlength="3" maxlength="32"
+                   aria-describedby="register-username-hint">
+            <p class="hint" id="register-username-hint">۳ تا ۳۲ کاراکتر؛ فقط حروف انگلیسی، عدد و _</p>
+            <p class="field-error" id="register-username-error"></p>
+          </div>
+          <div class="field">
+            <label for="register-password">گذرواژه</label>
+            <input id="register-password" name="password" type="password" dir="ltr"
+                   autocomplete="new-password" required minlength="8" maxlength="64"
+                   aria-describedby="register-password-hint">
+            <p class="hint" id="register-password-hint">۸ تا ۶۴ کاراکتر</p>
+            <p class="field-error" id="register-password-error"></p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">ثبت‌نام</button>
+          <p class="message" id="register-message" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
 
     <!-- Dashboard view: available after a successful login -->
-    <section id="dashboard-view" class="view" aria-label="داشبورد" hidden></section>
+    <section id="dashboard-view" class="view" aria-label="داشبورد" hidden>
+      <div class="card">
+        <p>با موفقیت وارد شدید. بخش‌های داشبورد در مراحل بعد اضافه می‌شوند.</p>
+      </div>
+    </section>
   </main>
 </body>
 </html>

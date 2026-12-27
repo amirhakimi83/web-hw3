@@ -7,7 +7,52 @@ import {
   resetApiBaseUrl,
   isValidBaseUrl,
 } from './config.js';
+import { setUnauthorizedHandler } from './api.js';
+import { getSession, clearSession } from './session.js';
+import { initAuthView } from './auth.js';
 import { showMessage } from './ui.js';
+
+const views = {
+  auth: document.getElementById('auth-view'),
+  dashboard: document.getElementById('dashboard-view'),
+};
+const userBar = document.getElementById('user-bar');
+const currentUsername = document.getElementById('current-username');
+const logoutButton = document.getElementById('logout-button');
+
+const authView = initAuthView({ onLogin: showDashboard });
+
+/* ==========================================================================
+   View switching
+   ========================================================================== */
+
+function showAuth(message, type) {
+  views.dashboard.hidden = true;
+  userBar.hidden = true;
+  views.auth.hidden = false;
+  authView.showLogin(message, type);
+}
+
+function showDashboard() {
+  const session = getSession();
+  if (!session) {
+    showAuth();
+    return;
+  }
+  currentUsername.textContent = session.username;
+  views.auth.hidden = true;
+  userBar.hidden = false;
+  views.dashboard.hidden = false;
+}
+
+function logout(message, type) {
+  clearSession();
+  showAuth(message, type);
+}
+
+/* ==========================================================================
+   Server settings
+   ========================================================================== */
 
 function initSettings() {
   const form = document.getElementById('settings-form');
@@ -38,4 +83,23 @@ function initSettings() {
   });
 }
 
+/* ==========================================================================
+   Startup
+   ========================================================================== */
+
+logoutButton.addEventListener('click', () => {
+  logout('از حساب کاربری خارج شدید.', 'info');
+});
+
+// Any 401 from a protected endpoint ends the session.
+setUnauthorizedHandler(() => {
+  logout('نشست شما منقضی شده یا معتبر نیست. لطفاً دوباره وارد شوید.', 'error');
+});
+
 initSettings();
+
+if (getSession()) {
+  showDashboard();
+} else {
+  showAuth();
+}

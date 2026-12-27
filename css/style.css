@@ -77,6 +77,19 @@ body {
   font-size: 1.25rem;
 }
 
+.app-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .app-main {
   padding-block: 24px;
 }
@@ -139,6 +152,30 @@ select:focus {
   outline-offset: 1px;
 }
 
+input[aria-invalid="true"] {
+  border-color: var(--color-down);
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.hint {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.field-error {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-down);
+}
+
+.field-error:empty {
+  display: none;
+}
+
 .form-actions {
   display: flex;
   flex-wrap: wrap;
@@ -180,6 +217,58 @@ select:focus {
 
 .btn-primary:hover {
   background: var(--color-primary-hover);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Spinner shown while a request is in progress */
+.btn.is-loading::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Authentication view
+   ========================================================================== */
+.auth-card {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.tabs {
+  display: flex;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+  flex: 1;
+  padding: 8px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-muted);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
 }
 
 /* ==========================================================================
