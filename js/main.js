@@ -12,6 +12,7 @@ import { getSession, clearSession } from './session.js';
 import { initAuthView } from './auth.js';
 import { initUrlsView } from './urls.js';
 import { initCreateUrlForm } from './url-form.js';
+import { initEditUrlDialog } from './url-edit.js';
 import { ltr } from './format.js';
 import { showMessage } from './ui.js';
 
@@ -24,10 +25,22 @@ const currentUsername = document.getElementById('current-username');
 const logoutButton = document.getElementById('logout-button');
 
 const authView = initAuthView({ onLogin: showDashboard });
-const urlsView = initUrlsView();
+const urlsView = initUrlsView({
+  onEdit: (url) => editUrlDialog.open(url),
+});
 const createUrlForm = initCreateUrlForm({
   getUrlCount: urlsView.count,
   onCreated: urlsView.upsert,
+});
+const editUrlDialog = initEditUrlDialog({
+  onUpdated(updated) {
+    urlsView.upsert(updated);
+    urlsView.notify(
+      `تنظیمات «${ltr(updated.url)}» ذخیره شد: بازهٔ پایش ${updated.interval_seconds} ثانیه، `
+        + `آستانهٔ خطا ${updated.failure_threshold}.`,
+      'success',
+    );
+  },
 });
 
 /* ==========================================================================
@@ -35,6 +48,7 @@ const createUrlForm = initCreateUrlForm({
    ========================================================================== */
 
 function showAuth(message, type) {
+  editUrlDialog.close();
   views.dashboard.hidden = true;
   userBar.hidden = true;
   urlsView.clear();

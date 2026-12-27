@@ -1,5 +1,6 @@
 /**
  * Monitored URLs panel: fetches GET /urls and renders one card per URL.
+ * Card actions (e.g. "edit") are reported to the caller through callbacks.
  */
 import { listUrls } from './api.js';
 import { errorMessage } from './errors.js';
@@ -9,7 +10,11 @@ import { showMessage, hideMessage, setBusy } from './ui.js';
 
 const SAFE_LINK_PATTERN = /^https?:\/\//i;
 
-export function initUrlsView() {
+/**
+ * @param {{ onEdit: (url: object) => void }} callbacks
+ *   onEdit runs when the user clicks "edit" on a card.
+ */
+export function initUrlsView({ onEdit }) {
   const list = document.getElementById('url-list');
   const template = document.getElementById('url-card-template');
   const refreshButton = document.getElementById('urls-refresh');
@@ -58,6 +63,9 @@ export function initUrlsView() {
     failures.classList.toggle('text-down', item.consecutive_failures > 0);
 
     renderLastCheck(item, field('last-checked'), field('last-status-code'));
+
+    card.querySelector('[data-action="edit"]')
+      .setAttribute('aria-label', `ویرایش تنظیمات ${item.url}`);
     return card;
   }
 
@@ -164,12 +172,31 @@ export function initUrlsView() {
     hideMessage(message);
   }
 
+  /** Shows a message above the list, e.g. the result of an edit. */
+  function notify(text, type = 'info') {
+    showMessage(message, text, type);
+  }
+
   refreshButton.addEventListener('click', load);
+
+  // One listener for all card buttons (event delegation).
+  list.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-action]');
+    if (!button) {
+      return;
+    }
+    const id = Number(button.closest('.url-card').dataset.id);
+    const item = urls.find((url) => url.id === id);
+    if (item && button.dataset.action === 'edit') {
+      onEdit(item);
+    }
+  });
 
   return {
     load,
     clear,
     upsert,
+    notify,
     count: () => urls.length,
   };
 }

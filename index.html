@@ -175,7 +175,43 @@
           <dd data-field="last-checked"></dd>
         </div>
       </dl>
+      <div class="url-card__actions">
+        <button type="button" class="btn btn-small" data-action="edit">ویرایش تنظیمات</button>
+      </div>
     </li>
   </template>
+
+  <!-- Edit monitoring settings (PATCH /urls/{id}); the URL itself is read-only -->
+  <dialog id="edit-url-dialog" class="dialog" aria-labelledby="edit-url-title">
+    <form id="edit-url-form" class="dialog__body" novalidate>
+      <h2 id="edit-url-title" class="panel__title">ویرایش تنظیمات پایش</h2>
+      <p class="dialog__address">
+        <span class="text-muted">آدرس:</span>
+        <strong id="edit-url-address" dir="ltr"></strong>
+      </p>
+      <p class="hint">آدرس اینترنتی قابل تغییر نیست؛ فقط بازهٔ پایش و آستانهٔ خطا ویرایش می‌شوند.</p>
+
+      <div class="field">
+        <label for="edit-interval">بازهٔ پایش (ثانیه)</label>
+        <input id="edit-interval" name="interval_seconds" type="number" dir="ltr"
+               min="30" max="300" step="1" required aria-describedby="edit-interval-hint">
+        <p class="hint" id="edit-interval-hint">عدد صحیح بین 30 تا 300</p>
+        <p class="field-error" id="edit-interval-error"></p>
+      </div>
+      <div class="field">
+        <label for="edit-threshold">آستانهٔ خطا</label>
+        <input id="edit-threshold" name="failure_threshold" type="number" dir="ltr"
+               min="0" max="100" step="1" required aria-describedby="edit-threshold-hint">
+        <p class="hint" id="edit-threshold-hint">عدد صحیح بین 0 تا 100</p>
+        <p class="field-error" id="edit-threshold-error"></p>
+      </div>
+
+      <p class="message" id="edit-url-message" role="status" hidden></p>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">ذخیرهٔ تغییرات</button>
+        <button type="button" class="btn" id="edit-url-cancel">انصراف</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
